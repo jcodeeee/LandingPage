@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TIX AND FLICKS</title>
+    <link rel="stylesheet" href="{% static 'landing_page/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <h1 class="name_title">TIX AND FLICKS</h1>
+        <ul>
+            <li><a href="#">HOME</a></li>
+            <li><a href="#">MOVIES</a></li>
+            <li><a href="#">CINEMAS</a></li>
+        </ul>
+    </nav>
+
+    <section class="tabs">
+        <button class="active">NOW SHOWING</button>
+        <button>COMING SOON</button>
+    </section>
+
+    <section class="movie-grid">
+        {% for movie in movies %}
+        <div class="movie-card">
+
+            <img src="{% static 'landing_page/images/'|add:movie.image %}" alt="{{ movie.title }}">
+            <h3>{{ movie.title }}</h3>
+            <button>Buy Tickets</button>
+        </div>
+        {% endfor %}
+    </section>
+
+    <div class="view-all">
+        <button>View All Movies</button>
+    </div>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <ul>
+            <li><a href="#">NOW SHOWING</a></li>
+            <li><a href="#">COMING SOON</a></li>
+            <li><a href="#">ABOUT</a></li>
+            <li><a href="#">CONTACT US</a></li>
+        </ul>
+        <div class="copyright">Copyright 2025 SM Cinema All Rights Reserved.</div>
+    </footer>
+</body>
+</html>
